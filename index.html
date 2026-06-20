@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dungeon Dive</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-left">
+        <div class="hud-label">HP</div>
+        <div id="hp-bar-wrap"><div id="hp-bar"></div></div>
+        <div id="hp-text">10/10</div>
+      </div>
+      <div id="hud-center">
+        <div class="hud-stat">⚔️ <span id="atk-val">3</span></div>
+        <div class="hud-stat">🛡️ <span id="def-val">1</span></div>
+        <div class="hud-stat">Floor <span id="floor-val">1</span></div>
+      </div>
+      <div id="hud-right">
+        <div class="hud-label">Items</div>
+        <div id="inventory">
+          <div class="inv-slot" id="slot-weapon" title="Weapon">🗡️</div>
+          <div class="inv-slot" id="slot-armor" title="Armor">👕</div>
+          <div class="inv-slot" id="slot-potion" title="Potions (E to use)">🧪 <span id="potion-count">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- Message log -->
+    <div id="log"></div>
+
+    <!-- Controls hint -->
+    <div id="controls-hint">WASD: Move &nbsp;|&nbsp; SPACE: Attack &nbsp;|&nbsp; E: Use Potion</div>
+
+    <!-- Overlays -->
+    <div class="overlay" id="start-screen">
+      <div class="overlay-box">
+        <h1>Dungeon Dive</h1>
+        <p>Descend into the dungeon.<br>Kill enemies, collect loot, reach the stairs.</p>
+        <p class="hint">WASD to move &nbsp;·&nbsp; SPACE to attack &nbsp;·&nbsp; E to use potion</p>
+        <button id="start-btn">Enter the Dungeon</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="gameover-screen" style="display:none">
+      <div class="overlay-box">
+        <h2>You Died</h2>
+        <p id="go-floor"></p>
+        <p id="go-kills"></p>
+        <button id="restart-btn">Try Again</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="boss-screen" style="display:none">
+      <div class="overlay-box">
+        <h2 style="color:#f59e0b">⚠️ Boss Floor!</h2>
+        <p>A powerful enemy awaits below...</p>
+        <button id="boss-ok-btn">Face the Boss</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
