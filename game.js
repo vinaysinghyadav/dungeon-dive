@@ -286,11 +286,13 @@ function collidesWall(x, y, tiles) {
 
 function checkDoorTransition(p, room) {
   const margin = TILE * 0.6;
+  const midX = Math.floor(ROOM_W / 2) * TILE + TILE / 2;
+  const midY = Math.floor(ROOM_H / 2) * TILE + TILE / 2;
   const transitions = [
-    { cond: p.x < margin,            dir:'left',  nx: (ROOM_W-2)*TILE, ny: p.y },
-    { cond: p.x > (ROOM_W-1)*TILE-margin, dir:'right', nx: TILE,           ny: p.y },
-    { cond: p.y < margin,            dir:'up',    nx: p.x, ny: (ROOM_H-2)*TILE },
-    { cond: p.y > (ROOM_H-1)*TILE-margin, dir:'down',  nx: p.x, ny: TILE       },
+    { cond: p.x < margin,                     dir:'left',  nx: (ROOM_W-2.5)*TILE, ny: midY },
+    { cond: p.x > (ROOM_W-1)*TILE - margin,   dir:'right', nx: 2.5*TILE,          ny: midY },
+    { cond: p.y < margin,                     dir:'up',    nx: midX, ny: (ROOM_H-2.5)*TILE },
+    { cond: p.y > (ROOM_H-1)*TILE - margin,   dir:'down',  nx: midX, ny: 2.5*TILE          },
   ];
   for (const t of transitions) {
     if (t.cond && room.doors[t.dir]) {
